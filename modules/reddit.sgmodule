@@ -1,23 +1,35 @@
-# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partR/Reddit.sgmodule
+# Source: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/Reddit%20%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
 # Mirrored 2026-12-14, original author attribution in file below.
-#!name=Reddit
-#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!author=奶思
-#!category=奶思的模块
-#!homepage=https://github.com/fmz200/wool_scripts
-#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partR/Reddit.sgmodule
-#!tg-channel=https://t.me/inaisi
-#!date=2026-11-11 21:17:23
-#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Reddit.png
-#############################################
+#!name=Reddit 去广告
+#!desc=过滤推广, 关 NSFW 提示, 自动开启翻译(JQ 版)
+#!category=xream
+#!arguments=NSFW:"Nsfw",TRANSLATION:"http-request",TRANSLATION_VALUE:"enabled, seo, zh-hans"
+#!arguments-desc=\n1️⃣ NSFW\n\n填写 Nsfw 时, 表示关闭 NSFW 提示, 其他值表示恢复默认行为\n\n2️⃣ TRANSLATION\n\n填写 http-request 时, 表示开启自动翻译, # 表示关闭自动翻译.\n⚠️ 由于无法区分首次原始请求和手动点击翻译的请求, 开启之后 App 内切换功能就无效了...\n\n3️⃣ TRANSLATION_VALUE\n\n如果 Reddit 改了行为, 可以自己改这个值
 
+[General]
 
-#!arguments=reddit_enable:true
-
-[Script]
-# 过滤推广 关NSFW提示 感谢【xream】分享
-reddit = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/reddit.js, requires-body=true, timeout=60
-
+force-http-engine-hosts = %APPEND% gql.reddit.com, gql-fed.reddit.com
 
 [MITM]
-hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com
+
+hostname = %APPEND%, gql.reddit.com, gql-fed.reddit.com
+
+[Body Rewrite]
+
+# walk(
+#   if type == "object" then
+#     (if .is{{{NSFW}}} == true then .is{{{NSFW}}} = false else . end)
+#     | (if .is{{{NSFW}}}MediaBlocked == true then .is{{{NSFW}}}MediaBlocked = false else . end)
+#     | (if .is{{{NSFW}}}ContentShown == false then .is{{{NSFW}}}ContentShown = true else . end)
+#     | (if (.commentsPageAds | type == "array") then (.commentsPageAds = []) else . end)
+#     | (if ( (.node | type == "object") and (.node.cells | type == "array") and (.node.cells | any(.__typename? == "AdMetadataCell" or .isAdPost? == true)) ) then empty else . end)
+#     | (if (.node | type == "object") and (.node.adPayload | type == "object") then empty else . end)
+#     | (if .__typename == "AdPost" then empty else . end)
+#   else . 
+# end)
+
+http-response-jq ^https?:\/\/gql(-fed)?\.reddit\.com 'walk( if type == "object" then (if .is{{{NSFW}}} == true then .is{{{NSFW}}} = false else . end) | (if .is{{{NSFW}}}MediaBlocked == true then .is{{{NSFW}}}MediaBlocked = false else . end) | (if .is{{{NSFW}}}ContentShown == false then .is{{{NSFW}}}ContentShown = true else . end) | (if (.commentsPageAds | type == "array") then (.commentsPageAds = []) else . end) | (if ( (.node | type == "object") and (.node.cells | type == "array") and (.node.cells | any(.__typename? == "AdMetadataCell" or .isAdPost? == true)) ) then empty else . end) | (if (.node | type == "object") and (.node.adPayload | type == "object") then empty else . end) | (if .__typename == "AdPost" then empty else . end) else . end)'
+
+[Header Rewrite]
+{{{TRANSLATION}}} ^https:\/\/gql(-fed)?\.reddit\.com\/ header-del x-reddit-translations
+{{{TRANSLATION}}} ^https:\/\/gql(-fed)?\.reddit\.com\/ header-add x-reddit-translations "{{{TRANSLATION_VALUE}}}"
