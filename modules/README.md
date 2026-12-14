@@ -37,7 +37,7 @@
 | 番茄小说 | fanqie.sgmodule | MITM+Rewrite+规则 | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partF/FanQieNovel.sgmodule |
 | 菠萝包轻小说 | boluobao.sgmodule | MITM+Rewrite | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partB/BoLuoBaoLightNovel.sgmodule |
 | 彩云天气Pro | caiyun.sgmodule | MITM+Rewrite | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partC/CaiYunWeather.sgmodule |
-| 高德地图 | amap.sgmodule | MITM+脚本(Beta) | 是 | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE%E5%8E%BB%E5%B9%BF%E5%91%8A.beta.sgmodule |
+| 高德地图 | amap.sgmodule | MITM+JQ无脚本 | 是 | https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Module/Kelee/Amap_remove_ads.sgmodule |
 | 饿了么/淘宝闪购 | eleme.sgmodule | MITM+Rewrite | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partE/Eleme.sgmodule |
 | 网易大神 | netease-dashen.sgmodule | MITM+Rewrite | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partW/NetEaseDashen.sgmodule |
 | 通用广告Rewrite | advertising-general.sgmodule | MITM+Rewrite | 否 | https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Surge/Advertising/Advertising.sgmodule |
