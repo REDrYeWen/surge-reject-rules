@@ -10,7 +10,7 @@
 | 哔哩哔哩增强备选 | bilibili-helper.sgmodule | MITM+脚本+规则 | 否 | https://raw.githubusercontent.com/Maasea/sgmodule/master/Bilibili.Helper.sgmodule |
 | YouTube | youtube-enhance.sgmodule | MITM+脚本 | 是 | https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule |
 | YouTube备选 | youtube-app2smile.sgmodule | MITM+脚本 | 否 | https://raw.githubusercontent.com/app2smile/rules/master/module/youtube.sgmodule |
-| Spotify | spotify.sgmodule | MITM+脚本 | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partS/Spotify.sgmodule |
+| Spotify | spotify.sgmodule | MITM+脚本 | 是 | https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module |
 | 网易云音乐 | netease-music.sgmodule | MITM+脚本+规则 | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partW/NetEaseCloudMusic.sgmodule |
 | QQ音乐 | qqmusic.sgmodule | MITM+Rewrite | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partQ/QQMusic.sgmodule |
 | 酷狗概念版 | kugou.sgmodule | 纯规则 | 是 | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partK/KuGouMusic.sgmodule |
